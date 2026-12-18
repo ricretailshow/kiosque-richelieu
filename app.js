@@ -16,6 +16,10 @@ const screens = {
 function showScreen(name) {
   Object.values(screens).forEach((el) => el.classList.remove('active'));
   screens[name].classList.add('active');
+  // Peu importe comment on change d'écran, la modale de courriel ne doit
+  // jamais rester accrochée par-dessus un autre écran.
+  const modal = document.getElementById('email-modal');
+  if (modal) modal.hidden = true;
 }
 
 let CONTENT = { brands: [] };
@@ -83,9 +87,48 @@ function renderBrands() {
 
 function openBrand(brand) {
   currentBrand = brand;
-  document.getElementById('brand-title').textContent = brand.name;
+
+  // Le vrai logo de la marque en en-tête, pas juste le nom écrit
+  // (comme DocPageLogoLabel dans l'ancienne version).
+  const titleEl = document.getElementById('brand-title');
+  const scale = brand.logoScale || 1;
+  const maxHeight = Math.round(56 * scale);
+  titleEl.innerHTML = `<img src="${brand.logo}" alt="${brand.name}" style="max-height:${maxHeight}px" onerror="this.outerHTML='${brand.name}'">`;
+
+  renderCategoryQuickActions(brand);
   renderDocuments(brand);
   showScreen('documents');
+}
+
+// ------------------------------------------------------------
+// Boutons rapides "Promo" / "Plano" en haut de la page de marque :
+// un clic amène directement au PDF s'il n'y en a qu'un dans la
+// catégorie, sinon défile jusqu'à la section de cette catégorie.
+// ------------------------------------------------------------
+function renderCategoryQuickActions(brand) {
+  const row = document.getElementById('category-quick-actions');
+  row.innerHTML = '';
+
+  const categories = CONTENT.categories || Object.keys(brand.documents || {});
+  categories.forEach((cat) => {
+    const docs = (brand.documents && brand.documents[cat]) || [];
+    if (docs.length === 0) return;
+
+    const btn = document.createElement('button');
+    btn.className = 'category-quick-btn';
+    btn.textContent = cat;
+    btn.addEventListener('click', () => {
+      if (docs.length === 1) {
+        openDocument(docs[0]);
+      } else {
+        const section = document.getElementById('cat-section-' + cat);
+        if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+    row.appendChild(btn);
+  });
+
+  row.hidden = row.children.length === 0;
 }
 
 // ------------------------------------------------------------
@@ -112,13 +155,17 @@ function renderDocuments(brand) {
 
     const header = document.createElement('h2');
     header.className = 'category-title';
+    header.id = 'cat-section-' + cat;
     header.textContent = cat;
     list.appendChild(header);
 
     docs.forEach((doc) => {
       const btn = document.createElement('button');
       btn.className = 'doc-btn';
-      btn.textContent = doc.title;
+      const thumbHtml = doc.thumb
+        ? `<img class="doc-thumb" src="${doc.thumb}" alt="" loading="lazy">`
+        : `<span class="doc-thumb doc-thumb-fallback"></span>`;
+      btn.innerHTML = `${thumbHtml}<span class="doc-title">${doc.title}</span>`;
       btn.addEventListener('click', () => openDocument(doc));
       list.appendChild(btn);
     });

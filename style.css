@@ -1,0 +1,339 @@
+/* ============================================================
+   Kiosque Richelieu — styles
+   Palette et traitement repris fidèlement de la version PyQt
+   d'origine (voir STYLE_SHEET dans kiosque.py) : fond BLANC,
+   rouge de marque (#DB2532) pour les actions et le feedback au
+   toucher, encre bleu-nuit (#0F172A) pour les titres, bordures
+   fines gris clair. Pas de barres sombres, pas de cadres gris
+   partout — les logos de marque sont nus (sans boîte), les
+   lignes de documents sont plates avec un simple trait de
+   séparation, pas des blocs colorés.
+   ============================================================ */
+
+:root {
+  --bg: #FFFFFF;
+  --ink: #0F172A;
+  --ink-soft: #475569;
+  --muted: #94A3B8;
+  --border: #E2E8F0;
+  --red: #DB2532;
+  --red-dark: #B81E29;
+  --red-light: #EF4453;
+  --red-tint: rgba(219, 37, 50, 0.08);
+  --red-tint-strong: rgba(219, 37, 50, 0.16);
+  --red-border: rgba(219, 37, 50, 0.30);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink-soft);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  overflow: hidden; /* le kiosque ne scrolle pas l'ensemble de la page */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+}
+.screen.active { display: flex; }
+
+.main-title {
+  font-size: 28px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+  margin: 26px 20px 12px;
+}
+
+/* Trait fin sous le titre, comme HeroSeparator dans l'original. */
+.main-title::after {
+  content: '';
+  display: block;
+  width: min(100%, 900px);
+  height: 1px;
+  background: var(--border);
+  margin: 16px auto 0;
+}
+
+/* Logo de marque en en-tête de la page de documents (au lieu du
+   nom écrit), comme DocPageLogoLabel dans l'ancienne version. */
+.brand-title-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+}
+.brand-title-logo img { max-width: 70%; }
+
+/* Boutons rapides "Promo" / "Plano" sous le logo. */
+.category-quick-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  padding: 4px 20px 18px;
+}
+.category-quick-row[hidden] { display: none; }
+
+.category-quick-btn {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--red);
+  background: var(--red-tint);
+  border: 2px solid var(--red-border);
+  border-radius: 24px;
+  padding: 10px 26px;
+  cursor: pointer;
+}
+.category-quick-btn:hover,
+.category-quick-btn:active { background: var(--red-tint-strong); }
+
+/* --- Écran marques --- */
+.brand-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding: 10px 40px 40px;
+  overflow-y: auto;
+}
+@media (orientation: portrait) {
+  .brand-grid { grid-template-columns: 1fr; }
+}
+
+/* Logos nus, sans cadre ni fond — seul un léger halo rouge apparaît
+   au survol/toucher, exactement comme QPushButton.BrandButton. */
+.brand-btn {
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 24px;
+  min-height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  margin: 6px 12px;
+  cursor: pointer;
+}
+.brand-btn:hover,
+.brand-btn:active {
+  background: var(--red-tint);
+  border-color: var(--red-border);
+}
+.brand-btn img {
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.empty-msg {
+  text-align: center;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+/* --- Écran documents --- */
+.doc-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 40px;
+  overflow-y: auto;
+}
+
+.category-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 22px 0 6px;
+}
+.category-title:first-child { margin-top: 6px; }
+
+/* Ligne de document plate : pas de cadre, pas d'ombre — juste un
+   trait de séparation en bas, une pastille rouge à gauche et un
+   chevron rouge à droite, comme QPushButton#DocRow dans l'original. */
+.doc-btn {
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 18px 8px;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.doc-btn:hover,
+.doc-btn:active { background: var(--red-tint); }
+
+/* Vignette : aperçu de la première page du PDF, comme dans
+   l'ancienne version (DOC_THUMB_W/H, ratio ~168x204). */
+.doc-thumb {
+  flex: none;
+  width: 48px;
+  height: 58px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: #F8FAFC;
+}
+.doc-thumb-fallback { background: var(--red-tint); }
+
+.doc-title { flex: 1; }
+
+.doc-btn::after {
+  content: '›';
+  flex: none;
+  margin-left: auto;
+  color: var(--red);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* --- Boutons système communs --- */
+.system-btn {
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  border-radius: 34px;
+  padding: 15px 30px;
+  cursor: pointer;
+  min-height: 60px;
+  border: none;
+}
+
+/* Retour / fermer : ghost gris, comme IconBackBtn. */
+.system-btn-grey {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 2px solid rgba(71, 85, 105, 0.30);
+  margin: 16px 40px 30px;
+}
+.system-btn-grey:active { background: rgba(71, 85, 105, 0.10); }
+
+/* Envoyer / action principale : pilule rouge en dégradé, comme
+   l'original (#EF4453 -> #DB2532 -> #B91C2C). */
+.system-btn-blue {
+  color: #FFFFFF;
+  background: linear-gradient(180deg, #EF4453 0%, #DB2532 55%, #B91C2C 100%);
+}
+.system-btn-blue:active { background: var(--red-dark); }
+
+/* --- Écran visionneuse --- */
+#screen-viewer { background: #F1F5F9; }
+
+/* Barre du haut claire avec simple séparateur, pas de bandeau foncé —
+   comme QWidget#SolidTopBar. */
+.top-bar {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border);
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  gap: 16px;
+}
+.viewer-title {
+  flex: 1;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdf-frame {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: #525659;
+}
+
+/* --- Modale courriel --- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5); /* DimOverlay */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+/* Sans cette règle, la fenêtre reste visible en permanence : la règle
+   display:flex ci-dessus l'emporte toujours sur l'attribut "hidden"
+   tant qu'on ne le précise pas explicitement ici. */
+.modal-overlay[hidden] {
+  display: none;
+}
+.modal-box {
+  background: #FFFFFF;
+  border-radius: 26px;
+  border: 1.5px solid var(--border);
+  padding: 30px;
+  width: min(500px, 90vw);
+  text-align: center;
+}
+.modal-box h2 {
+  margin-top: 0;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.email-input {
+  width: 100%;
+  font-size: 20px;
+  padding: 14px 20px;
+  border-radius: 30px;
+  border: 2px solid var(--red-border);
+  background: #F8FAFC;
+  color: var(--ink-soft);
+  margin: 16px 0;
+  text-align: center;
+}
+.email-status {
+  min-height: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.modal-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+.modal-actions .system-btn { margin: 0; flex: 1; min-height: 50px; }
+
+/* --- Bannière d'état --- */
+.status-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--ink);
+  color: white;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px;
+  z-index: 2000;
+}
