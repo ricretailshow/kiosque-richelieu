@@ -9,7 +9,7 @@
 // jour le cache sans rien casser pour l'utilisateur en cours.
 // ============================================================
 
-const SHELL_CACHE = 'kiosk-shell-v1';
+const SHELL_CACHE = 'kiosk-shell-v2';
 const CONTENT_CACHE = 'kiosk-content-v1';
 
 const SHELL_FILES = [
@@ -42,30 +42,52 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Stratégie : cache d'abord, réseau en secours. Si le réseau répond,
-// on met discrètement à jour le cache pour la prochaine visite
-// ("stale-while-revalidate") — utile pour que le code de l'appli
-// lui-même (pas juste le contenu) se mette à jour tout seul.
+// Deux stratégies selon le type de fichier :
+//
+// - Code de l'appli (HTML/CSS/JS, le "squelette") : RÉSEAU D'ABORD.
+//   On veut toujours la dernière version dès qu'il y a du Wi-Fi ;
+//   le cache ne sert que de filet de sécurité si le réseau est hors
+//   service. Sans ça, une mise à jour de code (comme un correctif de
+//   bug) peut rester invisible indéfiniment sur un poste qui a déjà
+//   visité le site, même après un rechargement complet.
+//
+// - Contenu (PDF/logos dans content/) : CACHE D'ABORD, réseau en
+//   secours, avec mise à jour discrète en arrière-plan. Ces fichiers
+//   sont gros et changent rarement — on privilégie la rapidité et le
+//   fonctionnement hors-ligne.
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request)
-        .then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            const cacheName = event.request.url.includes('/content/')
-              ? CONTENT_CACHE
-              : SHELL_CACHE;
-            caches.open(cacheName).then((cache) => cache.put(event.request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached); // pas de réseau : on garde ce qu'on a
+  const isContent = event.request.url.includes('/content/');
 
-      return cached || networkFetch;
-    })
+  if (isContent) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        const networkFetch = fetch(event.request)
+          .then((response) => {
+            if (response && response.ok) {
+              const copy = response.clone();
+              caches.open(CONTENT_CACHE).then((cache) => cache.put(event.request, copy));
+            }
+            return response;
+          })
+          .catch(() => cached);
+        return cached || networkFetch;
+      })
+    );
+    return;
+  }
+
+  event.respondWith(
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(SHELL_CACHE).then((cache) => cache.put(event.request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request)) // hors-ligne : on retombe sur le cache
   );
 });
 
