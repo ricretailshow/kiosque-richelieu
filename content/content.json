@@ -1,19 +1,114 @@
 {
-  "version": "2026-12-18.1",
+  "version": "2026-12-18.2",
+  "categories": ["Promo", "Plano"],
   "brands": [
     {
-      "id": "ideal",
-      "name": "Ideal",
-      "logo": "assets/logos/ideal.png",
-      "documents": [
-        { "title": "Catalogue (exemple)", "file": "content/ideal/exemple-catalogue.pdf" }
-      ]
+      "id": "ideal", "name": "Ideal", "logo": "assets/logos/ideal.png", "logoScale": 1.2,
+      "documents": {
+        "Promo": [ { "title": "Feuillet promotionnel", "file": "content/ideal/promo/promo.pdf" } ],
+        "Plano": [
+          { "title": "Planogramme 1,5ftx66", "file": "content/ideal/plano/plano-1-5ftx66.pdf" },
+          { "title": "Planogramme 1ftx30", "file": "content/ideal/plano/plano-1ftx30.pdf" },
+          { "title": "Planogramme 2ftx72 Storm", "file": "content/ideal/plano/plano-2ftx72-storm.pdf" },
+          { "title": "Planogramme 2ftx72", "file": "content/ideal/plano/plano-2ftx72.pdf" },
+          { "title": "Planogramme 2ftx78", "file": "content/ideal/plano/plano-2ftx78.pdf" },
+          { "title": "Planogramme 2ftx84", "file": "content/ideal/plano/plano-2ftx84.pdf" }
+        ]
+      }
     },
-    { "id": "klassen", "name": "Klassen", "logo": "assets/logos/klassen.png", "documents": [] },
-    { "id": "madico", "name": "Madico", "logo": "assets/logos/madico.png", "documents": [] },
-    { "id": "onward", "name": "Onward", "logo": "assets/logos/onward.png", "documents": [] },
-    { "id": "reliable", "name": "Reliable", "logo": "assets/logos/reliable.png", "documents": [] },
-    { "id": "richelieu", "name": "Richelieu", "logo": "assets/logos/richelieu.png", "documents": [] },
-    { "id": "task", "name": "Task", "logo": "assets/logos/task.png", "documents": [] }
-  ]
+    {
+      "id": "klassen", "name": "Klassen", "logo": "assets/logos/klassen.png", "logoScale": 1.2,
+      "documents": { "Promo": [], "Plano": [] }
+    },
+    {
+      "id": "madico", "name": "Madico", "logo": "assets/logos/madico.png", "logoScale": 1.0,
+      "documents": {
+        "Promo": [ { "title": "Feuillet promotionnel", "file": "content/madico/promo/promo.pdf" } ],
+        "Plano": [
+          { "title": "Planogramme 12ft", "file": "content/madico/plano/plano-12ft.pdf" },
+          { "title": "Planogramme 4ft", "file": "content/madico/plano/plano-4ft.pdf" },
+          { "title": "Planogramme 8ft", "file": "content/madico/plano/plano-8ft.pdf" }
+        ]
+      }
+    },
+    {
+      "id": "mibro", "name": "Mibro", "logo": "assets/logos/mibro.png", "logoScale": 1.0,
+      "documents": {
+        "Promo": [ { "title": "Feuillet promotionnel", "file": "content/mibro/promo/promo.pdf" } ],
+        "Plano": [
+          { "title": "Planogramme chaine 4ft", "file": "content/mibro/plano/plano-chaine-4ft.pdf" },
+          { "title": "Planogramme chaine agricole 12ft", "file": "content/mibro/plano/plano-chaine-agricole-12ft.pdf" },
+          { "title": "Planogramme chaine agricole 8ft", "file": "content/mibro/plano/plano-chaine-agricole-8ft.pdf" },
+          { "title": "Planogramme chaine urbaine 12ft", "file": "content/mibro/plano/plano-chaine-urbaine-12ft.pdf" },
+          { "title": "Planogramme chaine urbaine 8ft", "file": "content/mibro/plano/plano-chaine-urbaine-8ft.pdf" },
+          { "title": "Planogramme corde a linge 3ft", "file": "content/mibro/plano/plano-corde-a-linge-3ft.pdf" },
+          { "title": "Planogramme corde a linge 4ft", "file": "content/mibro/plano/plano-corde-a-linge-4ft.pdf" },
+          { "title": "Planogramme corde a linge 8ft", "file": "content/mibro/plano/plano-corde-a-linge-8ft.pdf" },
+          { "title": "Planogramme corde 12ft", "file": "content/mibro/plano/plano-corde-12ft.pdf" },
+          { "title": "Planogramme corde 4ft", "file": "content/mibro/plano/plano-corde-4ft.pdf" }
+        ]
+      }
+    },
+    {
+      "id": "onward", "name": "Onward", "logo": "assets/logos/onward.png", "logoScale": 2.0,
+      "documents": {
+        "Promo": [ { "title": "Feuillet promotionnel", "file": "content/onward/promo/promo.pdf" } ],
+        "Plano": [
+          { "title": "Planogramme black plates 4ftx60", "file": "content/onward/plano/plano-black-plates-4ftx60.pdf" },
+          { "title": "Planogramme builders 12ftx60", "file": "content/onward/plano/plano-builders-12ftx60.pdf" },
+          { "title": "Planogramme builders 16ftx60", "file": "content/onward/plano/plano-builders-16ftx60.pdf" },
+          { "title": "Planogramme builders 20ftx60", "file": "content/onward/plano/plano-builders-20ftx60.pdf" },
+          { "title": "Planogramme builders 24ftx60", "file": "content/onward/plano/plano-builders-24ftx60.pdf" },
+          { "title": "Planogramme builders 28ftx60", "file": "content/onward/plano/plano-builders-28ftx60.pdf" },
+          { "title": "Planogramme builders 32ftx60", "file": "content/onward/plano/plano-builders-32ftx60.pdf" },
+          { "title": "Planogramme closet rods 4ftx60", "file": "content/onward/plano/plano-closet-rods-4ftx60.pdf" },
+          { "title": "Planogramme household 2ftx60", "file": "content/onward/plano/plano-household-2ftx60.pdf" },
+          { "title": "Planogramme storage 12ftx60", "file": "content/onward/plano/plano-storage-12ftx60.pdf" },
+          { "title": "Planogramme storage 16ftx60", "file": "content/onward/plano/plano-storage-16ftx60.pdf" },
+          { "title": "Planogramme storage 4ftx60", "file": "content/onward/plano/plano-storage-4ftx60.pdf" },
+          { "title": "Planogramme storage 8ftx60", "file": "content/onward/plano/plano-storage-8ftx60.pdf" },
+          { "title": "Planogramme white closet rods 2ftx60", "file": "content/onward/plano/plano-white-closet-rods-2ftx60.pdf" },
+          { "title": "Planogramme wire 4ftx60", "file": "content/onward/plano/plano-wire-4ftx60.pdf" },
+          { "title": "Planogramme wire 8ftx60", "file": "content/onward/plano/plano-wire-8ftx60.pdf" },
+          { "title": "Planogramme zinc closet rods 2ftx60", "file": "content/onward/plano/plano-zinc-closet-rods-2ftx60.pdf" }
+        ]
+      }
+    },
+    {
+      "id": "reliable", "name": "Reliable", "logo": "assets/logos/reliable.png", "logoScale": 1.2,
+      "documents": {
+        "Promo": [ { "title": "Feuillet promotionnel", "file": "content/reliable/promo/promo.pdf" } ],
+        "Plano": [ { "title": "Planogramme", "file": "content/reliable/plano/plano.pdf" } ]
+      }
+    },
+    {
+      "id": "richelieu", "name": "Richelieu", "logo": "assets/logos/richelieu.png", "logoScale": 1.5,
+      "documents": {
+        "Promo": [
+          { "title": "Feuillet promotionnel", "file": "content/richelieu/promo/promo.pdf" },
+          { "title": "Feuillet promotionnel 2", "file": "content/richelieu/promo/promo-1.pdf" }
+        ],
+        "Plano": [
+          { "title": "Planogramme Crochets", "file": "content/richelieu/plano/plano-crochets.pdf" },
+          { "title": "Planogramme Déco 12ft", "file": "content/richelieu/plano/plano-deco-12ft.pdf" },
+          { "title": "Planogramme Déco 16ft", "file": "content/richelieu/plano/plano-deco-16ft.pdf" },
+          { "title": "Planogramme Déco 4ft", "file": "content/richelieu/plano/plano-deco-4ft.pdf" },
+          { "title": "Planogramme Déco 8ft", "file": "content/richelieu/plano/plano-deco-8ft.pdf" },
+          { "title": "Planogramme Déco hors-tablette", "file": "content/richelieu/plano/plano-deco-offshelf.pdf" },
+          { "title": "Planogramme Fonctionnel 12ft", "file": "content/richelieu/plano/plano-fonctionnel-12ft.pdf" },
+          { "title": "Planogramme Fonctionnel 4ft", "file": "content/richelieu/plano/plano-fonctionnel-4ft.pdf" },
+          { "title": "Planogramme Fonctionnel 8ft", "file": "content/richelieu/plano/plano-fonctionnel-8ft.pdf" }
+        ]
+      }
+    },
+    {
+      "id": "task", "name": "Task", "logo": "assets/logos/task.png", "logoScale": 1.2,
+      "documents": { "Promo": [], "Plano": [] }
+    }
+  ],
+  "screensaver": {
+    "idleTimeoutSeconds": 120,
+    "slideSeconds": 120,
+    "files": ["content/veille/bmr-2026-promos-screen-saver.pdf"]
+  }
 }

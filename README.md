@@ -37,13 +37,21 @@ remplisse au complet.
 ## Envoi par courriel — à finaliser
 
 Le bouton "Envoyer par courriel" est en place mais désactivé tant que
-`js/config.js` n'a pas de `RELAY_URL` valide. Il reste à :
+`js/config.js` n'a pas de `RELAY_URL` valide. Bonne nouvelle : la boîte
+`no_reply_ricretailshow@richelieu.com` a déjà une authentification SMTP
+fonctionnelle (vue dans l'ancienne config) — pas besoin de Brevo ni de
+ticket IT. Il reste à :
 
-1. Créer un compte Brevo (ou équivalent), vérifier l'adresse expéditrice
-   `ricretailshow@richelieu.com`
-2. Déployer le petit service relais qui reçoit la demande du kiosque et
-   appelle l'API Brevo (clé API à garder côté serveur, jamais dans ce dépôt)
-3. Mettre à jour `RELAY_URL` dans `js/config.js` et pousser le changement
+1. Déployer le petit service relais (SMTP direct) qui reçoit la demande du
+   kiosque et envoie le courriel — les identifiants restent uniquement
+   dans ce service, jamais dans ce dépôt public
+2. Mettre à jour `RELAY_URL` dans `js/config.js` et pousser le changement
+
+## Fonctionnalités de l'ancienne version encore à porter
+
+- Panier : sélectionner plusieurs documents et les envoyer en un seul courriel (avertissement si >10 Mo)
+- Écran de veille après inactivité (120s), PDF du dossier `content/veille/` en rotation
+- Menu admin (mot de passe) pour fermer l'appli et envoyer le journal des envois par courriel
 
 ## Préparer une machine pour un show
 

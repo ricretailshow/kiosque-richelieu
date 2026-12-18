@@ -50,21 +50,32 @@ async function loadContent() {
 // ------------------------------------------------------------
 // Écran 1 : marques
 // ------------------------------------------------------------
+function brandDocCount(brand) {
+  const docs = brand.documents || {};
+  return Object.values(docs).reduce((sum, arr) => sum + (arr ? arr.length : 0), 0);
+}
+
 function renderBrands() {
   const grid = document.getElementById('brand-grid');
   const empty = document.getElementById('brands-empty');
   grid.innerHTML = '';
 
-  if (!CONTENT.brands || CONTENT.brands.length === 0) {
+  // Une marque sans aucun document (dans aucune catégorie) reste masquée,
+  // comme dans la version Python d'origine.
+  const visibleBrands = (CONTENT.brands || []).filter((b) => brandDocCount(b) > 0);
+
+  if (visibleBrands.length === 0) {
     empty.hidden = false;
     return;
   }
   empty.hidden = true;
 
-  CONTENT.brands.forEach((brand) => {
+  visibleBrands.forEach((brand) => {
     const btn = document.createElement('button');
     btn.className = 'brand-btn';
-    btn.innerHTML = `<img src="${brand.logo}" alt="${brand.name}" onerror="this.outerHTML='${brand.name}'">`;
+    const scale = brand.logoScale || 1;
+    const maxHeight = Math.round(90 * scale);
+    btn.innerHTML = `<img src="${brand.logo}" alt="${brand.name}" style="max-height:${maxHeight}px" onerror="this.outerHTML='${brand.name}'">`;
     btn.addEventListener('click', () => openBrand(brand));
     grid.appendChild(btn);
   });
@@ -84,7 +95,10 @@ function renderDocuments(brand) {
   const list = document.getElementById('doc-list');
   list.innerHTML = '';
 
-  if (!brand.documents || brand.documents.length === 0) {
+  const categories = CONTENT.categories || Object.keys(brand.documents || {});
+  const hasAny = brandDocCount(brand) > 0;
+
+  if (!hasAny) {
     const p = document.createElement('p');
     p.className = 'empty-msg';
     p.textContent = 'Aucun document disponible pour cette marque.';
@@ -92,12 +106,22 @@ function renderDocuments(brand) {
     return;
   }
 
-  brand.documents.forEach((doc) => {
-    const btn = document.createElement('button');
-    btn.className = 'doc-btn';
-    btn.textContent = doc.title;
-    btn.addEventListener('click', () => openDocument(doc));
-    list.appendChild(btn);
+  categories.forEach((cat) => {
+    const docs = (brand.documents && brand.documents[cat]) || [];
+    if (docs.length === 0) return;
+
+    const header = document.createElement('h2');
+    header.className = 'category-title';
+    header.textContent = cat;
+    list.appendChild(header);
+
+    docs.forEach((doc) => {
+      const btn = document.createElement('button');
+      btn.className = 'doc-btn';
+      btn.textContent = doc.title;
+      btn.addEventListener('click', () => openDocument(doc));
+      list.appendChild(btn);
+    });
   });
 }
 

@@ -98,6 +98,16 @@ html, body {
   overflow-y: auto;
 }
 
+.category-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--grey);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 10px 0 0;
+}
+.category-title:first-child { margin-top: 0; }
+
 .doc-btn {
   font-family: inherit;
   font-size: 20px;
