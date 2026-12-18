@@ -15,39 +15,46 @@
           {
             "title": "Feuillet promotionnel",
             "file": "content/ideal/promo/promo.pdf",
-            "thumb": "content/ideal/promo/thumbs/promo.jpg"
+            "thumb": "content/ideal/promo/thumbs/promo.jpg",
+            "sizeBytes": 872336
           }
         ],
         "Plano": [
           {
             "title": "Planogramme 1,5ftx66",
             "file": "content/ideal/plano/plano-1-5ftx66.pdf",
-            "thumb": "content/ideal/plano/thumbs/plano-1-5ftx66.jpg"
+            "thumb": "content/ideal/plano/thumbs/plano-1-5ftx66.jpg",
+            "sizeBytes": 429943
           },
           {
             "title": "Planogramme 1ftx30",
             "file": "content/ideal/plano/plano-1ftx30.pdf",
-            "thumb": "content/ideal/plano/thumbs/plano-1ftx30.jpg"
+            "thumb": "content/ideal/plano/thumbs/plano-1ftx30.jpg",
+            "sizeBytes": 655953
           },
           {
             "title": "Planogramme 2ftx72 Storm",
             "file": "content/ideal/plano/plano-2ftx72-storm.pdf",
-            "thumb": "content/ideal/plano/thumbs/plano-2ftx72-storm.jpg"
+            "thumb": "content/ideal/plano/thumbs/plano-2ftx72-storm.jpg",
+            "sizeBytes": 596329
           },
           {
             "title": "Planogramme 2ftx72",
             "file": "content/ideal/plano/plano-2ftx72.pdf",
-            "thumb": "content/ideal/plano/thumbs/plano-2ftx72.jpg"
+            "thumb": "content/ideal/plano/thumbs/plano-2ftx72.jpg",
+            "sizeBytes": 625016
           },
           {
             "title": "Planogramme 2ftx78",
             "file": "content/ideal/plano/plano-2ftx78.pdf",
-            "thumb": "content/ideal/plano/thumbs/plano-2ftx78.jpg"
+            "thumb": "content/ideal/plano/thumbs/plano-2ftx78.jpg",
+            "sizeBytes": 585953
           },
           {
             "title": "Planogramme 2ftx84",
             "file": "content/ideal/plano/plano-2ftx84.pdf",
-            "thumb": "content/ideal/plano/thumbs/plano-2ftx84.jpg"
+            "thumb": "content/ideal/plano/thumbs/plano-2ftx84.jpg",
+            "sizeBytes": 602462
           }
         ]
       }
@@ -72,24 +79,28 @@
           {
             "title": "Feuillet promotionnel",
             "file": "content/madico/promo/promo.pdf",
-            "thumb": "content/madico/promo/thumbs/promo.jpg"
+            "thumb": "content/madico/promo/thumbs/promo.jpg",
+            "sizeBytes": 903207
           }
         ],
         "Plano": [
           {
             "title": "Planogramme 12ft",
             "file": "content/madico/plano/plano-12ft.pdf",
-            "thumb": "content/madico/plano/thumbs/plano-12ft.jpg"
+            "thumb": "content/madico/plano/thumbs/plano-12ft.jpg",
+            "sizeBytes": 4722391
           },
           {
             "title": "Planogramme 4ft",
             "file": "content/madico/plano/plano-4ft.pdf",
-            "thumb": "content/madico/plano/thumbs/plano-4ft.jpg"
+            "thumb": "content/madico/plano/thumbs/plano-4ft.jpg",
+            "sizeBytes": 667220
           },
           {
             "title": "Planogramme 8ft",
             "file": "content/madico/plano/plano-8ft.pdf",
-            "thumb": "content/madico/plano/thumbs/plano-8ft.jpg"
+            "thumb": "content/madico/plano/thumbs/plano-8ft.jpg",
+            "sizeBytes": 1130044
           }
         ]
       }
@@ -104,59 +115,70 @@
           {
             "title": "Feuillet promotionnel",
             "file": "content/mibro/promo/promo.pdf",
-            "thumb": "content/mibro/promo/thumbs/promo.jpg"
+            "thumb": "content/mibro/promo/thumbs/promo.jpg",
+            "sizeBytes": 867566
           }
         ],
         "Plano": [
           {
             "title": "Planogramme chaine 4ft",
             "file": "content/mibro/plano/plano-chaine-4ft.pdf",
-            "thumb": "content/mibro/plano/thumbs/plano-chaine-4ft.jpg"
+            "thumb": "content/mibro/plano/thumbs/plano-chaine-4ft.jpg",
+            "sizeBytes": 338019
           },
           {
             "title": "Planogramme chaine agricole 12ft",
             "file": "content/mibro/plano/plano-chaine-agricole-12ft.pdf",
-            "thumb": "content/mibro/plano/thumbs/plano-chaine-agricole-12ft.jpg"
+            "thumb": "content/mibro/plano/thumbs/plano-chaine-agricole-12ft.jpg",
+            "sizeBytes": 636130
           },
           {
             "title": "Planogramme chaine agricole 8ft",
             "file": "content/mibro/plano/plano-chaine-agricole-8ft.pdf",
-            "thumb": "content/mibro/plano/thumbs/plano-chaine-agricole-8ft.jpg"
+            "thumb": "content/mibro/plano/thumbs/plano-chaine-agricole-8ft.jpg",
+            "sizeBytes": 545706
           },
           {
             "title": "Planogramme chaine urbaine 12ft",
             "file": "content/mibro/plano/plano-chaine-urbaine-12ft.pdf",
-            "thumb": "content/mibro/plano/thumbs/plano-chaine-urbaine-12ft.jpg"
+            "thumb": "content/mibro/plano/thumbs/plano-chaine-urbaine-12ft.jpg",
+            "sizeBytes": 645412
           },
           {
             "title": "Planogramme chaine urbaine 8ft",
             "file": "content/mibro/plano/plano-chaine-urbaine-8ft.pdf",
-            "thumb": "content/mibro/plano/thumbs/plano-chaine-urbaine-8ft.jpg"
+            "thumb": "content/mibro/plano/thumbs/plano-chaine-urbaine-8ft.jpg",
+            "sizeBytes": 528106
           },
           {
             "title": "Planogramme corde a linge 3ft",
             "file": "content/mibro/plano/plano-corde-a-linge-3ft.pdf",
-            "thumb": "content/mibro/plano/thumbs/plano-corde-a-linge-3ft.jpg"
+            "thumb": "content/mibro/plano/thumbs/plano-corde-a-linge-3ft.jpg",
+            "sizeBytes": 285787
           },
           {
             "title": "Planogramme corde a linge 4ft",
             "file": "content/mibro/plano/plano-corde-a-linge-4ft.pdf",
-            "thumb": "content/mibro/plano/thumbs/plano-corde-a-linge-4ft.jpg"
+            "thumb": "content/mibro/plano/thumbs/plano-corde-a-linge-4ft.jpg",
+            "sizeBytes": 302912
           },
           {
             "title": "Planogramme corde a linge 8ft",
             "file": "content/mibro/plano/plano-corde-a-linge-8ft.pdf",
-            "thumb": "content/mibro/plano/thumbs/plano-corde-a-linge-8ft.jpg"
+            "thumb": "content/mibro/plano/thumbs/plano-corde-a-linge-8ft.jpg",
+            "sizeBytes": 374846
           },
           {
             "title": "Planogramme corde 12ft",
             "file": "content/mibro/plano/plano-corde-12ft.pdf",
-            "thumb": "content/mibro/plano/thumbs/plano-corde-12ft.jpg"
+            "thumb": "content/mibro/plano/thumbs/plano-corde-12ft.jpg",
+            "sizeBytes": 571085
           },
           {
             "title": "Planogramme corde 4ft",
             "file": "content/mibro/plano/plano-corde-4ft.pdf",
-            "thumb": "content/mibro/plano/thumbs/plano-corde-4ft.jpg"
+            "thumb": "content/mibro/plano/thumbs/plano-corde-4ft.jpg",
+            "sizeBytes": 603661
           }
         ]
       }
@@ -171,94 +193,112 @@
           {
             "title": "Feuillet promotionnel",
             "file": "content/onward/promo/promo.pdf",
-            "thumb": "content/onward/promo/thumbs/promo.jpg"
+            "thumb": "content/onward/promo/thumbs/promo.jpg",
+            "sizeBytes": 2382620
           }
         ],
         "Plano": [
           {
             "title": "Planogramme black plates 4ftx60",
             "file": "content/onward/plano/plano-black-plates-4ftx60.pdf",
-            "thumb": "content/onward/plano/thumbs/plano-black-plates-4ftx60.jpg"
+            "thumb": "content/onward/plano/thumbs/plano-black-plates-4ftx60.jpg",
+            "sizeBytes": 733091
           },
           {
             "title": "Planogramme builders 12ftx60",
             "file": "content/onward/plano/plano-builders-12ftx60.pdf",
-            "thumb": "content/onward/plano/thumbs/plano-builders-12ftx60.jpg"
+            "thumb": "content/onward/plano/thumbs/plano-builders-12ftx60.jpg",
+            "sizeBytes": 778199
           },
           {
             "title": "Planogramme builders 16ftx60",
             "file": "content/onward/plano/plano-builders-16ftx60.pdf",
-            "thumb": "content/onward/plano/thumbs/plano-builders-16ftx60.jpg"
+            "thumb": "content/onward/plano/thumbs/plano-builders-16ftx60.jpg",
+            "sizeBytes": 660312
           },
           {
             "title": "Planogramme builders 20ftx60",
             "file": "content/onward/plano/plano-builders-20ftx60.pdf",
-            "thumb": "content/onward/plano/thumbs/plano-builders-20ftx60.jpg"
+            "thumb": "content/onward/plano/thumbs/plano-builders-20ftx60.jpg",
+            "sizeBytes": 647531
           },
           {
             "title": "Planogramme builders 24ftx60",
             "file": "content/onward/plano/plano-builders-24ftx60.pdf",
-            "thumb": "content/onward/plano/thumbs/plano-builders-24ftx60.jpg"
+            "thumb": "content/onward/plano/thumbs/plano-builders-24ftx60.jpg",
+            "sizeBytes": 615338
           },
           {
             "title": "Planogramme builders 28ftx60",
             "file": "content/onward/plano/plano-builders-28ftx60.pdf",
-            "thumb": "content/onward/plano/thumbs/plano-builders-28ftx60.jpg"
+            "thumb": "content/onward/plano/thumbs/plano-builders-28ftx60.jpg",
+            "sizeBytes": 633021
           },
           {
             "title": "Planogramme builders 32ftx60",
             "file": "content/onward/plano/plano-builders-32ftx60.pdf",
-            "thumb": "content/onward/plano/thumbs/plano-builders-32ftx60.jpg"
+            "thumb": "content/onward/plano/thumbs/plano-builders-32ftx60.jpg",
+            "sizeBytes": 634859
           },
           {
             "title": "Planogramme closet rods 4ftx60",
             "file": "content/onward/plano/plano-closet-rods-4ftx60.pdf",
-            "thumb": "content/onward/plano/thumbs/plano-closet-rods-4ftx60.jpg"
+            "thumb": "content/onward/plano/thumbs/plano-closet-rods-4ftx60.jpg",
+            "sizeBytes": 550212
           },
           {
             "title": "Planogramme household 2ftx60",
             "file": "content/onward/plano/plano-household-2ftx60.pdf",
-            "thumb": "content/onward/plano/thumbs/plano-household-2ftx60.jpg"
+            "thumb": "content/onward/plano/thumbs/plano-household-2ftx60.jpg",
+            "sizeBytes": 536232
           },
           {
             "title": "Planogramme storage 12ftx60",
             "file": "content/onward/plano/plano-storage-12ftx60.pdf",
-            "thumb": "content/onward/plano/thumbs/plano-storage-12ftx60.jpg"
+            "thumb": "content/onward/plano/thumbs/plano-storage-12ftx60.jpg",
+            "sizeBytes": 622192
           },
           {
             "title": "Planogramme storage 16ftx60",
             "file": "content/onward/plano/plano-storage-16ftx60.pdf",
-            "thumb": "content/onward/plano/thumbs/plano-storage-16ftx60.jpg"
+            "thumb": "content/onward/plano/thumbs/plano-storage-16ftx60.jpg",
+            "sizeBytes": 587282
           },
           {
             "title": "Planogramme storage 4ftx60",
             "file": "content/onward/plano/plano-storage-4ftx60.pdf",
-            "thumb": "content/onward/plano/thumbs/plano-storage-4ftx60.jpg"
+            "thumb": "content/onward/plano/thumbs/plano-storage-4ftx60.jpg",
+            "sizeBytes": 537120
           },
           {
             "title": "Planogramme storage 8ftx60",
             "file": "content/onward/plano/plano-storage-8ftx60.pdf",
-            "thumb": "content/onward/plano/thumbs/plano-storage-8ftx60.jpg"
+            "thumb": "content/onward/plano/thumbs/plano-storage-8ftx60.jpg",
+            "sizeBytes": 649554
           },
           {
             "title": "Planogramme white closet rods 2ftx60",
             "file": "content/onward/plano/plano-white-closet-rods-2ftx60.pdf",
-            "thumb": "content/onward/plano/thumbs/plano-white-closet-rods-2ftx60.jpg"
+            "thumb": "content/onward/plano/thumbs/plano-white-closet-rods-2ftx60.jpg",
+            "sizeBytes": 359526
           },
           {
             "title": "Planogramme wire 4ftx60",
             "file": "content/onward/plano/plano-wire-4ftx60.pdf",
-            "thumb": "content/onward/plano/thumbs/plano-wire-4ftx60.jpg"
+            "thumb": "content/onward/plano/thumbs/plano-wire-4ftx60.jpg",
+            "sizeBytes": 656473
           },
           {
             "title": "Planogramme wire 8ftx60",
             "file": "content/onward/plano/plano-wire-8ftx60.pdf",
-            "thumb": "content/onward/plano/thumbs/plano-wire-8ftx60.jpg"
+            "thumb": "content/onward/plano/thumbs/plano-wire-8ftx60.jpg",
+            "sizeBytes": 798706
           },
           {
             "title": "Planogramme zinc closet rods 2ftx60",
             "file": "content/onward/plano/plano-zinc-closet-rods-2ftx60.pdf",
-            "thumb": "content/onward/plano/thumbs/plano-zinc-closet-rods-2ftx60.jpg"
+            "thumb": "content/onward/plano/thumbs/plano-zinc-closet-rods-2ftx60.jpg",
+            "sizeBytes": 365212
           }
         ]
       }
@@ -273,14 +313,16 @@
           {
             "title": "Feuillet promotionnel",
             "file": "content/reliable/promo/promo.pdf",
-            "thumb": "content/reliable/promo/thumbs/promo.jpg"
+            "thumb": "content/reliable/promo/thumbs/promo.jpg",
+            "sizeBytes": 290820
           }
         ],
         "Plano": [
           {
             "title": "Planogramme",
             "file": "content/reliable/plano/plano.pdf",
-            "thumb": "content/reliable/plano/thumbs/plano.jpg"
+            "thumb": "content/reliable/plano/thumbs/plano.jpg",
+            "sizeBytes": 883609
           }
         ]
       }
@@ -295,59 +337,70 @@
           {
             "title": "Feuillet promotionnel",
             "file": "content/richelieu/promo/promo.pdf",
-            "thumb": "content/richelieu/promo/thumbs/promo.jpg"
+            "thumb": "content/richelieu/promo/thumbs/promo.jpg",
+            "sizeBytes": 6803692
           },
           {
             "title": "Feuillet promotionnel 2",
             "file": "content/richelieu/promo/promo-1.pdf",
-            "thumb": "content/richelieu/promo/thumbs/promo-1.jpg"
+            "thumb": "content/richelieu/promo/thumbs/promo-1.jpg",
+            "sizeBytes": 822837
           }
         ],
         "Plano": [
           {
             "title": "Planogramme Crochets",
             "file": "content/richelieu/plano/plano-crochets.pdf",
-            "thumb": "content/richelieu/plano/thumbs/plano-crochets.jpg"
+            "thumb": "content/richelieu/plano/thumbs/plano-crochets.jpg",
+            "sizeBytes": 934636
           },
           {
             "title": "Planogramme Déco 12ft",
             "file": "content/richelieu/plano/plano-deco-12ft.pdf",
-            "thumb": "content/richelieu/plano/thumbs/plano-deco-12ft.jpg"
+            "thumb": "content/richelieu/plano/thumbs/plano-deco-12ft.jpg",
+            "sizeBytes": 1139631
           },
           {
             "title": "Planogramme Déco 16ft",
             "file": "content/richelieu/plano/plano-deco-16ft.pdf",
-            "thumb": "content/richelieu/plano/thumbs/plano-deco-16ft.jpg"
+            "thumb": "content/richelieu/plano/thumbs/plano-deco-16ft.jpg",
+            "sizeBytes": 1457776
           },
           {
             "title": "Planogramme Déco 4ft",
             "file": "content/richelieu/plano/plano-deco-4ft.pdf",
-            "thumb": "content/richelieu/plano/thumbs/plano-deco-4ft.jpg"
+            "thumb": "content/richelieu/plano/thumbs/plano-deco-4ft.jpg",
+            "sizeBytes": 503745
           },
           {
             "title": "Planogramme Déco 8ft",
             "file": "content/richelieu/plano/plano-deco-8ft.pdf",
-            "thumb": "content/richelieu/plano/thumbs/plano-deco-8ft.jpg"
+            "thumb": "content/richelieu/plano/thumbs/plano-deco-8ft.jpg",
+            "sizeBytes": 807732
           },
           {
             "title": "Planogramme Déco hors-tablette",
             "file": "content/richelieu/plano/plano-deco-offshelf.pdf",
-            "thumb": "content/richelieu/plano/thumbs/plano-deco-offshelf.jpg"
+            "thumb": "content/richelieu/plano/thumbs/plano-deco-offshelf.jpg",
+            "sizeBytes": 193353
           },
           {
             "title": "Planogramme Fonctionnel 12ft",
             "file": "content/richelieu/plano/plano-fonctionnel-12ft.pdf",
-            "thumb": "content/richelieu/plano/thumbs/plano-fonctionnel-12ft.jpg"
+            "thumb": "content/richelieu/plano/thumbs/plano-fonctionnel-12ft.jpg",
+            "sizeBytes": 906338
           },
           {
             "title": "Planogramme Fonctionnel 4ft",
             "file": "content/richelieu/plano/plano-fonctionnel-4ft.pdf",
-            "thumb": "content/richelieu/plano/thumbs/plano-fonctionnel-4ft.jpg"
+            "thumb": "content/richelieu/plano/thumbs/plano-fonctionnel-4ft.jpg",
+            "sizeBytes": 448235
           },
           {
             "title": "Planogramme Fonctionnel 8ft",
             "file": "content/richelieu/plano/plano-fonctionnel-8ft.pdf",
-            "thumb": "content/richelieu/plano/thumbs/plano-fonctionnel-8ft.jpg"
+            "thumb": "content/richelieu/plano/thumbs/plano-fonctionnel-8ft.jpg",
+            "sizeBytes": 717881
           }
         ]
       }
@@ -368,6 +421,9 @@
     "slideSeconds": 120,
     "files": [
       "content/veille/bmr-2026-promos-screen-saver.pdf"
+    ],
+    "slides": [
+      "content/veille/slides/slide-1.jpg"
     ]
   }
 }

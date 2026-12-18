@@ -9,7 +9,7 @@
 // jour le cache sans rien casser pour l'utilisateur en cours.
 // ============================================================
 
-const SHELL_CACHE = 'kiosk-shell-v2';
+const SHELL_CACHE = 'kiosk-shell-v3';
 const CONTENT_CACHE = 'kiosk-content-v1';
 
 const SHELL_FILES = [
@@ -18,6 +18,7 @@ const SHELL_FILES = [
   'manifest.json',
   'css/style.css',
   'js/config.js',
+  'js/i18n.js',
   'js/app.js',
   'js/sw-register.js',
 ];

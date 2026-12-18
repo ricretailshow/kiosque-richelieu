@@ -37,6 +37,11 @@ async function cacheContentFiles() {
       });
     });
 
+    // Images de l'écran de veille, pour qu'il fonctionne aussi hors-ligne.
+    if (content.screensaver && content.screensaver.slides) {
+      content.screensaver.slides.forEach((s) => files.push(s));
+    }
+
     if (navigator.serviceWorker.controller) {
       navigator.serviceWorker.controller.postMessage({
         type: 'CACHE_CONTENT_FILES',

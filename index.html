@@ -9,13 +9,16 @@
 </head>
 <body>
 
+  <!-- Bouton de langue FR/EN, visible sur tous les écrans -->
+  <button id="lang-toggle" class="lang-toggle-btn">EN</button>
+
   <!-- ÉCRAN 1 : CHOIX DE LA MARQUE -->
   <section id="screen-brands" class="screen active">
-    <h1 class="main-title">Choisissez une marque</h1>
+    <h1 class="main-title" data-i18n="chooseBrand">Choisissez une marque</h1>
     <div id="brand-grid" class="brand-grid">
       <!-- rempli par js/app.js -->
     </div>
-    <p id="brands-empty" class="empty-msg" hidden>Aucun contenu disponible pour le moment.</p>
+    <p id="brands-empty" class="empty-msg" hidden data-i18n="noContent">Aucun contenu disponible pour le moment.</p>
   </section>
 
   <!-- ÉCRAN 2 : LISTE DES DOCUMENTS DE LA MARQUE -->
@@ -25,36 +28,63 @@
     <div id="doc-list" class="doc-list">
       <!-- rempli par js/app.js -->
     </div>
-    <button id="back-to-brands" class="system-btn system-btn-grey">⬅ Retour aux marques</button>
+    <button id="back-to-brands" class="system-btn system-btn-grey" data-i18n="backToBrands">⬅ Retour aux marques</button>
   </section>
 
   <!-- ÉCRAN 3 : VISIONNEUSE PDF -->
   <section id="screen-viewer" class="screen">
     <div class="top-bar">
-      <button id="back-to-docs" class="system-btn system-btn-grey">⬅ Fermer</button>
+      <button id="back-to-docs" class="system-btn system-btn-grey" data-i18n="close">⬅ Fermer</button>
       <span id="viewer-title" class="viewer-title"></span>
-      <button id="send-email-btn" class="system-btn system-btn-blue">✉ Envoyer par courriel</button>
+      <button id="send-email-btn" class="system-btn system-btn-blue" data-i18n="sendEmail">✉ Envoyer par courriel</button>
     </div>
     <iframe id="pdf-frame" class="pdf-frame" title="Document"></iframe>
   </section>
 
-  <!-- MODALE : ENVOI PAR COURRIEL -->
+  <!-- ÉCRAN DE VEILLE : s'affiche après une période d'inactivité (voir
+       content.json -> screensaver) et disparaît au moindre contact. -->
+  <div id="screensaver" class="screensaver-overlay" hidden>
+    <img id="screensaver-img" class="screensaver-img" alt="">
+    <img id="screensaver-fallback-logo" class="screensaver-fallback-logo" src="assets/logos/richelieu.png" alt="Richelieu" hidden>
+  </div>
+
+  <!-- MODALE : ENVOI PAR COURRIEL (document seul OU panier, voir js/app.js) -->
   <div id="email-modal" class="modal-overlay" hidden>
     <div class="modal-box">
-      <h2>Envoyer ce document par courriel</h2>
+      <h2 id="email-modal-title" data-i18n="emailModalTitleSingle">Envoyer ce document par courriel</h2>
       <input type="email" id="email-input" class="email-input" placeholder="adresse@courriel.com" inputmode="email">
       <p id="email-status" class="email-status"></p>
       <div class="modal-actions">
-        <button id="email-cancel" class="system-btn system-btn-grey">Annuler</button>
-        <button id="email-send" class="system-btn system-btn-blue">Envoyer</button>
+        <button id="email-cancel" class="system-btn system-btn-grey" data-i18n="cancel">Annuler</button>
+        <button id="email-send" class="system-btn system-btn-blue" data-i18n="send">Envoyer</button>
       </div>
     </div>
   </div>
+
+  <!-- MODALE : PANIER (plusieurs documents à envoyer en un seul courriel) -->
+  <div id="cart-modal" class="modal-overlay" hidden>
+    <div class="modal-box modal-box-wide">
+      <h2 data-i18n="myCart">Mon panier</h2>
+      <div id="cart-items" class="cart-items"><!-- rempli par js/app.js --></div>
+      <p id="cart-total" class="cart-total"></p>
+      <div class="modal-actions">
+        <button id="cart-clear" class="system-btn system-btn-grey" data-i18n="clear">Vider</button>
+        <button id="cart-close" class="system-btn system-btn-grey" data-i18n="close2">Fermer</button>
+        <button id="cart-send" class="system-btn system-btn-blue" data-i18n="sendCart">✉ Envoyer le panier</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barre flottante du panier : visible dès qu'il contient au moins un document -->
+  <button id="cart-bar" class="cart-bar" hidden>
+    🛒 <span id="cart-bar-count">0</span> <span id="cart-bar-label">document(s)</span> — <span id="cart-bar-size"></span>
+  </button>
 
   <!-- Bannière discrète d'état de connexion / mise à jour -->
   <div id="status-banner" class="status-banner" hidden></div>
 
   <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>
   <script src="js/sw-register.js"></script>
 </body>

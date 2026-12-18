@@ -107,6 +107,11 @@ html, body {
   gap: 8px;
   padding: 10px 40px 40px;
   overflow-y: auto;
+  /* Centré gauche-droite dans la page plutôt que d'étirer la grille
+     sur toute la largeur d'un grand écran. */
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
 }
 @media (orientation: portrait) {
   .brand-grid { grid-template-columns: 1fr; }
@@ -149,6 +154,10 @@ html, body {
   flex-direction: column;
   padding: 10px 40px;
   overflow-y: auto;
+  /* Centré gauche-droite dans la page, comme la grille de marques. */
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
 }
 
 .category-title {
@@ -163,7 +172,15 @@ html, body {
 
 /* Ligne de document plate : pas de cadre, pas d'ombre — juste un
    trait de séparation en bas, une pastille rouge à gauche et un
-   chevron rouge à droite, comme QPushButton#DocRow dans l'original. */
+   chevron rouge à droite, comme QPushButton#DocRow dans l'original.
+   Le bouton panier (+/✓) est un élément séparé à droite, pour ne pas
+   déclencher l'ouverture du document quand on l'utilise. */
+.doc-row {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--border);
+}
+
 .doc-btn {
   font-family: inherit;
   font-size: 19px;
@@ -171,7 +188,6 @@ html, body {
   color: var(--ink-soft);
   background: transparent;
   border: none;
-  border-bottom: 1px solid var(--border);
   border-radius: 0;
   padding: 18px 8px;
   cursor: pointer;
@@ -179,9 +195,29 @@ html, body {
   display: flex;
   align-items: center;
   gap: 16px;
+  flex: 1;
+  min-width: 0;
 }
 .doc-btn:hover,
 .doc-btn:active { background: var(--red-tint); }
+
+.doc-cart-btn {
+  flex: none;
+  width: 44px;
+  margin: 10px 8px 10px 0;
+  border-radius: 12px;
+  border: 2px solid var(--red-border);
+  background: #FFFFFF;
+  color: var(--red);
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.doc-cart-btn-active {
+  background: var(--red);
+  color: #FFFFFF;
+  border-color: var(--red);
+}
 
 /* Vignette : aperçu de la première page du PDF, comme dans
    l'ancienne version (DOC_THUMB_W/H, ratio ~168x204). */
@@ -323,6 +359,78 @@ html, body {
 }
 .modal-actions .system-btn { margin: 0; flex: 1; min-height: 50px; }
 
+/* --- Modale panier --- */
+.modal-box-wide {
+  width: min(600px, 92vw);
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+.cart-items {
+  overflow-y: auto;
+  text-align: left;
+  margin: 10px 0;
+}
+.cart-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--border);
+}
+.cart-row-title {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.cart-row-size {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.cart-row-remove {
+  flex: none;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+.cart-row-remove:hover,
+.cart-row-remove:active { color: var(--red); }
+
+.cart-total {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  text-align: center;
+}
+.cart-total-warning { color: #B45309; }
+
+/* Barre flottante du panier, visible dès qu'il contient un document. */
+.cart-bar {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 24px;
+  cursor: pointer;
+  z-index: 900;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+}
+.cart-bar[hidden] { display: none; }
+
 /* --- Bannière d'état --- */
 .status-banner {
   position: fixed;
@@ -336,4 +444,45 @@ html, body {
   font-weight: 600;
   padding: 6px;
   z-index: 2000;
+}
+
+/* --- Bouton de langue, comme LangToggleBtn dans l'original --- */
+.lang-toggle-btn {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--red);
+  background: transparent;
+  border: 2px solid var(--red-border);
+  border-radius: 21px;
+  padding: 8px 16px;
+  cursor: pointer;
+  z-index: 1500;
+}
+.lang-toggle-btn:hover,
+.lang-toggle-btn:active { background: var(--red-tint); }
+
+/* --- Écran de veille --- */
+.screensaver-overlay {
+  position: fixed;
+  inset: 0;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1800; /* au-dessus de tout sauf les modales actives */
+}
+.screensaver-overlay[hidden] { display: none; }
+.screensaver-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.screensaver-fallback-logo {
+  max-width: 50%;
+  max-height: 40%;
+  object-fit: contain;
 }
