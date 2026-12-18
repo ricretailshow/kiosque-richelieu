@@ -395,7 +395,18 @@ document.getElementById('email-send').addEventListener('click', async () => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
+
+    // Le relais a répondu (bon ou mauvais signe) — ce n'est PAS un
+    // problème de réseau, donc inutile de remettre ça en file d'attente
+    // hors-ligne : on affiche directement la vraie raison de l'échec.
+    if (!res.ok) {
+      let detail = '';
+      try { detail = (await res.json()).error || ''; } catch (e2) { /* réponse non-JSON */ }
+      emailStatus.textContent = detail || `Erreur du serveur (${res.status}).`;
+      setTimeout(() => { emailModal.hidden = true; }, 4000);
+      return;
+    }
+
     emailStatus.textContent = t('sentClosing');
     if (send.mode === 'cart') {
       cart.clear();
@@ -404,8 +415,10 @@ document.getElementById('email-send').addEventListener('click', async () => {
     }
     setTimeout(() => { emailModal.hidden = true; }, 1500);
   } catch (e) {
-    // Hors-ligne ou erreur du relais : on garde la demande en
-    // mémoire locale et on retente automatiquement au retour du réseau.
+    // Ici, par contre, fetch() lui-même a échoué AVANT d'obtenir une
+    // réponse : vraie panne réseau (ou le relais est injoignable). On
+    // garde la demande en mémoire locale et on retente automatiquement
+    // au retour du réseau.
     queueFailedSend(payload);
     emailStatus.textContent = t('offlineQueued');
     setTimeout(() => { emailModal.hidden = true; }, 2500);
