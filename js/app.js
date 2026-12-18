@@ -16,6 +16,10 @@ const screens = {
 function showScreen(name) {
   Object.values(screens).forEach((el) => el.classList.remove('active'));
   screens[name].classList.add('active');
+  // Peu importe comment on change d'écran, la modale de courriel ne doit
+  // jamais rester accrochée par-dessus un autre écran.
+  const modal = document.getElementById('email-modal');
+  if (modal) modal.hidden = true;
 }
 
 let CONTENT = { brands: [] };
@@ -118,7 +122,10 @@ function renderDocuments(brand) {
     docs.forEach((doc) => {
       const btn = document.createElement('button');
       btn.className = 'doc-btn';
-      btn.textContent = doc.title;
+      const thumbHtml = doc.thumb
+        ? `<img class="doc-thumb" src="${doc.thumb}" alt="" loading="lazy">`
+        : `<span class="doc-thumb doc-thumb-fallback"></span>`;
+      btn.innerHTML = `${thumbHtml}<span class="doc-title">${doc.title}</span>`;
       btn.addEventListener('click', () => openDocument(doc));
       list.appendChild(btn);
     });
@@ -159,6 +166,13 @@ document.getElementById('email-cancel').addEventListener('click', () => {
   emailModal.hidden = true;
 });
 
+// Cliquer sur le fond sombre (en dehors de la boîte) ferme aussi la modale.
+emailModal.addEventListener('click', (ev) => {
+  if (ev.target === emailModal) {
+    emailModal.hidden = true;
+  }
+});
+
 document.getElementById('email-send').addEventListener('click', async () => {
   const email = emailInput.value.trim();
   if (!email || !email.includes('@')) {
@@ -169,6 +183,7 @@ document.getElementById('email-send').addEventListener('click', async () => {
   const relayUrl = window.KIOSK_CONFIG && window.KIOSK_CONFIG.RELAY_URL;
   if (!relayUrl) {
     emailStatus.textContent = "L'envoi par courriel n'est pas encore configuré.";
+    setTimeout(() => { emailModal.hidden = true; }, 2500);
     return;
   }
 

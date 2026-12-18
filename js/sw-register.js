@@ -21,10 +21,19 @@ async function cacheContentFiles() {
     const res = await fetch('content/content.json', { cache: 'no-store' });
     const content = await res.json();
     const files = [];
+    // brand.documents est un objet { "Promo": [...], "Plano": [...] },
+    // pas un tableau — Object.values() donne les tableaux de chaque
+    // catégorie, qu'on aplatit ensuite. (Avant ce correctif, le
+    // .forEach direct sur l'objet ne faisait rien silencieusement :
+    // aucun PDF, logo ou vignette n'était jamais mis en cache pour le
+    // mode hors-ligne.)
     (content.brands || []).forEach((brand) => {
       if (brand.logo) files.push(brand.logo);
-      (brand.documents || []).forEach((doc) => {
-        if (doc.file) files.push(doc.file);
+      Object.values(brand.documents || {}).forEach((docs) => {
+        (docs || []).forEach((doc) => {
+          if (doc.file) files.push(doc.file);
+          if (doc.thumb) files.push(doc.thumb);
+        });
       });
     });
 
