@@ -178,6 +178,12 @@ html, body {
   justify-content: center;
   z-index: 1000;
 }
+/* Sans cette règle, la fenêtre reste visible en permanence : la règle
+   display:flex ci-dessus l'emporte toujours sur l'attribut "hidden"
+   tant qu'on ne le précise pas explicitement ici. */
+.modal-overlay[hidden] {
+  display: none;
+}
 .modal-box {
   background: white;
   border-radius: 20px;
