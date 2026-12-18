@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Kiosque Richelieu</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ÉCRAN 1 : CHOIX DE LA MARQUE -->
+  <section id="screen-brands" class="screen active">
+    <h1 class="main-title">Choisissez une marque</h1>
+    <div id="brand-grid" class="brand-grid">
+      <!-- rempli par js/app.js -->
+    </div>
+    <p id="brands-empty" class="empty-msg" hidden>Aucun contenu disponible pour le moment.</p>
+  </section>
+
+  <!-- ÉCRAN 2 : LISTE DES DOCUMENTS DE LA MARQUE -->
+  <section id="screen-documents" class="screen">
+    <h1 id="brand-title" class="main-title"></h1>
+    <div id="doc-list" class="doc-list">
+      <!-- rempli par js/app.js -->
+    </div>
+    <button id="back-to-brands" class="system-btn system-btn-grey">⬅ Retour aux marques</button>
+  </section>
+
+  <!-- ÉCRAN 3 : VISIONNEUSE PDF -->
+  <section id="screen-viewer" class="screen">
+    <div class="top-bar">
+      <button id="back-to-docs" class="system-btn system-btn-grey">⬅ Fermer</button>
+      <span id="viewer-title" class="viewer-title"></span>
+      <button id="send-email-btn" class="system-btn system-btn-blue">✉ Envoyer par courriel</button>
+    </div>
+    <iframe id="pdf-frame" class="pdf-frame" title="Document"></iframe>
+  </section>
+
+  <!-- MODALE : ENVOI PAR COURRIEL -->
+  <div id="email-modal" class="modal-overlay" hidden>
+    <div class="modal-box">
+      <h2>Envoyer ce document par courriel</h2>
+      <input type="email" id="email-input" class="email-input" placeholder="adresse@courriel.com" inputmode="email">
+      <p id="email-status" class="email-status"></p>
+      <div class="modal-actions">
+        <button id="email-cancel" class="system-btn system-btn-grey">Annuler</button>
+        <button id="email-send" class="system-btn system-btn-blue">Envoyer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bannière discrète d'état de connexion / mise à jour -->
+  <div id="status-banner" class="status-banner" hidden></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sw-register.js"></script>
+</body>
+</html>

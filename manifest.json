@@ -1,0 +1,9 @@
+{
+  "name": "Kiosque Richelieu",
+  "short_name": "Kiosque",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0F172A"
+}
