@@ -1,0 +1,211 @@
+/* ============================================================
+   Kiosque Richelieu — styles
+   Palette reprise de la version PyQt d'origine : fond clair,
+   bleu de marque pour les actions, barre du haut foncée.
+   ============================================================ */
+
+:root {
+  --bg: #F8FAFC;
+  --text: #1E293B;
+  --border: #E2E8F0;
+  --blue: #3B82F6;
+  --blue-dark: #1D4ED8;
+  --grey: #475569;
+  --topbar: #0F172A;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  overflow: hidden; /* le kiosque ne scrolle pas l'ensemble de la page */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+}
+.screen.active { display: flex; }
+
+.main-title {
+  font-size: 28px;
+  font-weight: bold;
+  text-align: center;
+  color: var(--text);
+  margin: 40px 20px 20px;
+}
+
+/* --- Écran marques --- */
+.brand-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding: 10px 40px 40px;
+  overflow-y: auto;
+}
+@media (orientation: portrait) {
+  .brand-grid { grid-template-columns: 1fr; }
+}
+
+.brand-btn {
+  background: #FFFFFF;
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  min-height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--text);
+  cursor: pointer;
+}
+.brand-btn:active {
+  border-color: var(--blue);
+  background: #F1F5F9;
+}
+.brand-btn img {
+  max-width: 100%;
+  max-height: 100px;
+  object-fit: contain;
+}
+
+.empty-msg {
+  text-align: center;
+  color: var(--grey);
+  font-size: 18px;
+}
+
+/* --- Écran documents --- */
+.doc-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px 40px;
+  overflow-y: auto;
+}
+
+.doc-btn {
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: var(--blue);
+  border: none;
+  border-radius: 16px;
+  padding: 25px;
+  cursor: pointer;
+  text-align: left;
+}
+.doc-btn:active { background: var(--blue-dark); }
+
+/* --- Boutons système communs --- */
+.system-btn {
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 15px 30px;
+  cursor: pointer;
+  min-height: 70px;
+}
+.system-btn-grey { background: var(--grey); margin: 16px 40px 30px; }
+.system-btn-blue { background: var(--blue); }
+.system-btn-blue:active { background: var(--blue-dark); }
+
+/* --- Écran visionneuse --- */
+#screen-viewer { background: #525659; }
+
+.top-bar {
+  background: var(--topbar);
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  gap: 16px;
+}
+.viewer-title {
+  flex: 1;
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdf-frame {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: #525659;
+}
+
+/* --- Modale courriel --- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal-box {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  width: min(500px, 90vw);
+  text-align: center;
+}
+.modal-box h2 { margin-top: 0; font-size: 22px; }
+.email-input {
+  width: 100%;
+  font-size: 22px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  margin: 16px 0;
+}
+.email-status {
+  min-height: 24px;
+  font-size: 16px;
+  color: var(--grey);
+}
+.modal-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+.modal-actions .system-btn { margin: 0; flex: 1; }
+
+/* --- Bannière d'état --- */
+.status-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--topbar);
+  color: white;
+  text-align: center;
+  font-size: 14px;
+  padding: 6px;
+  z-index: 2000;
+}

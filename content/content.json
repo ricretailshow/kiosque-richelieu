@@ -1,0 +1,19 @@
+{
+  "version": "2026-12-18.1",
+  "brands": [
+    {
+      "id": "ideal",
+      "name": "Ideal",
+      "logo": "assets/logos/ideal.png",
+      "documents": [
+        { "title": "Catalogue (exemple)", "file": "content/ideal/exemple-catalogue.pdf" }
+      ]
+    },
+    { "id": "klassen", "name": "Klassen", "logo": "assets/logos/klassen.png", "documents": [] },
+    { "id": "madico", "name": "Madico", "logo": "assets/logos/madico.png", "documents": [] },
+    { "id": "onward", "name": "Onward", "logo": "assets/logos/onward.png", "documents": [] },
+    { "id": "reliable", "name": "Reliable", "logo": "assets/logos/reliable.png", "documents": [] },
+    { "id": "richelieu", "name": "Richelieu", "logo": "assets/logos/richelieu.png", "documents": [] },
+    { "id": "task", "name": "Task", "logo": "assets/logos/task.png", "documents": [] }
+  ]
+}

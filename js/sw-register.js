@@ -1,0 +1,41 @@
+// ============================================================
+// Enregistrement du service worker + mise en cache du contenu
+// ============================================================
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js').then(() => {
+      cacheContentFiles();
+    });
+  });
+
+  // Le kiosque reste allumé pendant des heures : on revérifie
+  // périodiquement s'il y a du nouveau contenu, sans jamais
+  // interrompre un visiteur en train de consulter un document.
+  setInterval(cacheContentFiles, 5 * 60 * 1000); // toutes les 5 minutes
+  window.addEventListener('online', cacheContentFiles);
+}
+
+async function cacheContentFiles() {
+  try {
+    const res = await fetch('content/content.json', { cache: 'no-store' });
+    const content = await res.json();
+    const files = [];
+    (content.brands || []).forEach((brand) => {
+      if (brand.logo) files.push(brand.logo);
+      (brand.documents || []).forEach((doc) => {
+        if (doc.file) files.push(doc.file);
+      });
+    });
+
+    if (navigator.serviceWorker.controller) {
+      navigator.serviceWorker.controller.postMessage({
+        type: 'CACHE_CONTENT_FILES',
+        files,
+      });
+    }
+  } catch (e) {
+    // Pas de réseau — on ne peut pas vérifier de nouveau contenu
+    // maintenant, ce n'est pas grave, on réessaiera plus tard.
+  }
+}
